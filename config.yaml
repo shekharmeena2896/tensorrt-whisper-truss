@@ -1,0 +1,94 @@
+apply_library_patches: true
+base_image: null
+build:
+  arguments: {}
+  model_server: TrussServer
+  secret_to_path_mapping: {}
+build_commands: []
+bundled_packages_dir: packages
+cache_internal: []
+data_dir: data
+description: null
+docker_server: null
+environment_variables:
+  HF_HOME: /cache/org
+  HF_HUB_CACHE: /cache/org
+  TLLM_LOG_LEVEL: ERROR
+examples_filename: examples.yaml
+external_data: null
+external_package_dirs: []
+input_type: Any
+live_reload: false
+model_cache: []
+model_class_filename: model.py
+model_class_name: Model
+model_framework: custom
+model_metadata: {}
+model_module_dir: model
+model_name: Streaming ASR Truss - tensorrt test
+model_type: Model
+python_version: py310
+requirements:
+- --extra-index-url https://pypi.nvidia.com
+- httpx
+- truss
+- ffmpeg-python==0.2.0
+- tensorrt_llm==0.20.0          # Pin this — your engine's TRT-LLM version
+# ↑ Let TRT-LLM 0.20.0 pull in its own torch, cuda-bindings, cuda-python
+- torchaudio                     # No pin — uv picks one compatible with torch
+- torchcodec                     # No pin — uv picks compatible
+- numpy==1.26.4
+- platformdirs>=4.2.0
+- ctranslate2==4.4.0
+- tokenizers                     # ← Unpinned (transformers will pull compat one)
+- huggingface-hub>=0.19.3,<1.0.0
+- transformers                   # ← Unpinned (was 4.51.1)
+- openai-whisper==20250625
+- nvidia-ml-py==12.535.133
+- pynvml==12.0.0
+- cuda-bindings==12.9.0
+- cuda-python==12.9.0
+- onnx==1.19.1
+- onnxruntime==1.22.0
+- regex==2025.7.34
+- einops>=0.3.0
+- pyannote.core>=4.5
+- pyannote.audio                  # ← Unpinned (was >=3.1 — let it pick torch-compat)
+- pandas==2.2.3
+- opencc-python-reimplemented==0.1.7
+requirements_file: null
+resources:
+  accelerator: A10G              # CRITICAL: engine is A10-only
+  cpu: '4'
+  memory: 16Gi
+  use_gpu: true
+runtime:
+  enable_debug_logs: false
+  enable_tracing_data: false
+  health_checks:
+    restart_check_delay_seconds: null
+    restart_threshold_seconds: null
+    stop_traffic_threshold_seconds: null
+  is_websocket_endpoint: true
+  predict_concurrency: 8         # match engine max_batch_size
+  streaming_read_timeout: 60
+  transport:
+    kind: websocket
+    ping_interval_seconds: null
+    ping_timeout_seconds: 86400.0
+  truss_server_version_override: null
+secrets:
+  hf_access_token: null
+spec_version: '2.0'
+system_packages:
+- ffmpeg
+- openmpi-bin
+- libopenmpi-dev
+- libsox-dev
+- sox
+- wget
+requirements_file: null
+training_checkpoints: null
+trt_llm: null
+use_local_src: false
+weights: []
